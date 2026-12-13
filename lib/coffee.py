@@ -11,6 +11,9 @@ class Coffee:
     VALID_SIZES = ("Small", "Medium", "Large")
 
     def __init__(self, size, price):
+        # seed the backing field so the getter is always safe to call,
+        # even when the initial value is rejected by the setter
+        self._size = None
         # route through the property so __init__ gets the same guard
         self.size = size
         self.price = price

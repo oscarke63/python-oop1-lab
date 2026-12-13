@@ -12,6 +12,9 @@ class Book:
     def __init__(self, title, page_count):
         # title is stored as-is; no validation required by the spec
         self.title = title
+        # seed the backing field so the getter is always safe to call,
+        # even when the initial value is rejected by the setter
+        self._page_count = 0
         # route through the property so __init__ gets the same guard
         self.page_count = page_count
 
